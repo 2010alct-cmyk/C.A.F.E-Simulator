@@ -1,0 +1,28 @@
+name: Build Mac App
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build app
+        run: pyinstaller --windowed --onedir Ethics_Game.py
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: EthicsGame
+          path: dist/
